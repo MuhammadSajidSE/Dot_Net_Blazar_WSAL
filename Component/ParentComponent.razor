@@ -1,0 +1,71 @@
+﻿<div class="container-fluid bg-info  mt-1  p-5 min-vh-100">
+    <div class="row justify-content-center">
+        <div class="col-8 p-4 bg-light rounded shadow">
+            <h2 class="fs-4 text-center">
+                Parent Component
+            </h2>
+
+            <!-- Inputs to send data to Child -->
+            <input type="text" class="form-control mb-3"
+                   placeholder="Enter First Name to pass to child"
+                   @bind-value="childfirstname"
+                   @bind-value:event="oninput" />
+
+            <input type="text" class="form-control mb-3"
+                   placeholder="Enter Last Name to pass to child"
+                   @bind-value="childlastname"
+                   @bind-value:event="oninput" />
+
+            <!-- Displaying data coming from child -->
+            <h4 class="fs-6">First Name from child: @parentfirstname</h4>
+            <h4 class="fs-6">Last Name from child: @parentlastname</h4>
+
+            <!-- Parent Notify Button -->
+            <button class="btn btn-success mt-2" @onclick="CallChildFunction">
+                Notified (Parent)
+            </button>
+        </div>
+    </div>
+
+    <!-- Reference Child Component -->
+    <ChildComponent @ref="childRef"
+                    childfirstname="@childfirstname"
+                    childlastname="@childlastname"
+                    sendParentFirstName="GetParentFirstName"
+                    sendParentLastName="GetParentLastName"
+                    NotifyParent="ShowParentPopup">
+    </ChildComponent>
+</div>
+
+@code {
+    private string childfirstname { get; set; } = string.Empty;
+    private string childlastname { get; set; } = string.Empty;
+    private string parentfirstname { get; set; } = string.Empty;
+    private string parentlastname { get; set; } = string.Empty;
+
+    private ChildComponent? childRef;
+
+    private void GetParentFirstName(string value)
+    {
+        parentfirstname = value;
+    }
+
+    private void GetParentLastName(string value)
+    {
+        parentlastname = value;
+    }
+
+    // Parent calls child function
+    private void CallChildFunction()
+    {
+        childRef?.ShowChildPopup();
+    }
+
+    // Called when child clicks notify button
+    private void ShowParentPopup()
+    {
+        JS.InvokeVoidAsync("alert", "I am Parent Component (called by Child)!");
+    }
+
+    [Inject] private IJSRuntime JS { get; set; } = default!;
+}

@@ -1,0 +1,67 @@
+﻿<div class="container-fluid bg-light min-vh-0=90 mt-2 ">
+	<div class="row justify-content-center">
+		<div class="col-10  bg-light rounded shadow">
+			<h2 class="text-center">
+				Child Component
+			</h2>
+			<input class="form-control mb-3"
+			placeholder="Enter First Name Pass to Parent"
+			value="@ParentFirstName"
+			@oninput="sendFirstName" />
+
+
+			<input class="form-control mb-3"
+			placeholder="Enter Last Name Pass to Child" 
+			value="@ParentLastName"
+			@oninput = "sendLastName"/>
+			<h4 class="fs-6">First Name from parent: @ChildFirstName</h4>
+			<h4 class="fs-6">Last Name from parent: @ChildLastName</h4>
+			<button class="btn btn-success" @onclick="@PassChild">Send Notification to Parent</button>
+			<div style="height:20px">
+			</div>
+		</div>
+	</div>
+</div>
+@code {
+	public string ParentFirstName { get; set; }
+	public string ParentLastName { get; set; }
+	public string Wife = "Urooj Sajid";
+	[Parameter]
+	public string ChildFirstName { get; set; }
+	[Parameter]
+	public string ChildLastName { get; set; }
+
+	[Parameter]
+	public EventCallback<string> PassChildNotification { get; set; }
+
+
+
+	[Parameter]
+	public EventCallback<string> SendParentFirstName { get; set; }
+
+
+	[Parameter]
+	public EventCallback<string> SendParentLastName { get; set; }
+
+
+	private async Task sendFirstName(ChangeEventArgs e)
+	{
+		ParentFirstName = e.Value?.ToString();  
+		await SendParentFirstName.InvokeAsync(ParentFirstName); 
+	}
+	public string sendwifename(){
+		return Wife;
+	}
+	private async Task sendLastName(ChangeEventArgs e){
+		ParentLastName = e.Value?.ToString();
+		await SendParentLastName.InvokeAsync(ParentLastName);
+
+	}
+	public async void PassChild(){
+		await PassChildNotification.InvokeAsync("Muhammad Sajid");
+	}
+	public void ChildpopUp(){
+		JS.InvokeVoidAsync("alert", "I am Child Component (called by Parent)!");
+	}
+	[Inject] private IJSRuntime JS { get; set; } = default;
+}

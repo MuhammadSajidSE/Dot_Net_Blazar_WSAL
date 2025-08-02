@@ -1,0 +1,70 @@
+﻿<div class="container mt-3">
+    <div class="row justify-content-center">
+        <div class="col-5 p-4 bg-light rounded shadow">
+            <h5 class="fs-4 text-center">
+                Child Component
+            </h5>
+
+            <!-- Data coming from parent -->
+            <h4 class="fs-6">First Name from parent: @childfirstname</h4>
+            <h4 class="fs-6">Last Name from parent: @childlastname</h4>
+
+            <!-- Inputs to send data to parent -->
+            <input type="text" class="form-control mb-3"
+                   placeholder="Enter First Name to pass to parent"
+                   value="@parentfirstname"
+                   @oninput="UpdateParentFirstName" />
+
+            <input type="text" class="form-control mb-3"
+                   placeholder="Enter Last Name to pass to parent"
+                   value="@parentlastname"
+                   @oninput="UpdateParentLastName" />
+
+            <!-- Child Notify Button -->
+            <button class="btn btn-primary mt-2" @onclick="CallParentNotify">
+                Notified (Child)
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    public string parentfirstname { get; set; } = string.Empty;
+    public string parentlastname { get; set; } = string.Empty;
+
+    [Parameter] public string? childfirstname { get; set; }
+    [Parameter] public string? childlastname { get; set; }
+
+    [Parameter] public EventCallback<string> sendParentFirstName { get; set; }
+    [Parameter] public EventCallback<string> sendParentLastName { get; set; }
+
+    // New: Event to notify parent to show its popup
+    [Parameter] public EventCallback NotifyParent { get; set; }
+
+    private async Task UpdateParentFirstName(ChangeEventArgs e)
+    {
+        parentfirstname = e.Value?.ToString() ?? string.Empty;
+        await sendParentFirstName.InvokeAsync(parentfirstname);
+    }
+
+    private async Task UpdateParentLastName(ChangeEventArgs e)
+    {
+        parentlastname = e.Value?.ToString() ?? string.Empty;
+        await sendParentLastName.InvokeAsync(parentlastname);
+    }
+
+    // Parent calls this to show popup
+    public void ShowChildPopup()
+    {
+        _ = JS.InvokeVoidAsync("alert", "I am Child Component (called by Parent)!");
+    }
+
+    // Child button calls parent popup
+    private async Task CallParentNotify()
+    {
+        if (NotifyParent.HasDelegate)
+            await NotifyParent.InvokeAsync();
+    }
+
+    [Inject] private IJSRuntime JS { get; set; } = default!;
+}

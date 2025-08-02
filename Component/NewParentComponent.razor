@@ -1,0 +1,64 @@
+﻿<div class="container-fluid bg-info min-vh-100 mt-2 ">
+	<div style="height:50px">
+	</div>
+	<div class="row justify-content-center">
+		<div class="col-7  bg-light rounded shadow">
+			<div style="height:10px">
+			</div>
+			<h2 class="text-center">
+				Parent Component
+			</h2>
+			<input class="form-control mb-3" type="type" placeholder="Enter First Name Pass to Child" @bind-value="childfirstName" @bind-value:event="oninput" />
+			<input class="form-control mb-3" type="type" placeholder="Enter Last Name Pass to Child" @bind-value="childlastName" @bind-value:event="oninput" />
+			<h4 class="fs-6">First Name from Child: @ParentFirstName</h4>
+			<h4 class="fs-6">Last Name from Child: @ParentLastName</h4>
+			<button class="btn btn-warning" @onclick="PassNotification">Send Notification to Childern</button>
+			<button class="btn btn-warning" @onclick="getfuturename">GetFuture</button>
+
+			<div style="height:30px">
+			</div>
+
+			<NewChildComponent
+			@ref = "childref"
+			ChildFirstName="@childfirstName" 
+			ChildLastName="@childlastName" 
+			PassChildNotification="@ShowParentPopup" 
+			SendParentFirstName="GetFirstName"
+			SendParentLastName="GetLastName"
+			></NewChildComponent>
+			<div style="height:50px">
+
+			</div>
+		</div>
+
+	</div>
+</div>
+@code {
+	public string childfirstName { get; set; }
+	public string childlastName { get; set; }
+	public string ParentFirstName { get; set; }
+	public string ParentLastName { get; set; }
+	public string sajidfuture { get; set; }
+	private NewChildComponent childref;
+
+	public void GetFirstName(string firstname){
+		ParentFirstName = firstname;
+	}
+	public void GetLastName(string lastname){
+		ParentLastName = lastname;
+	}
+	public void getfuturename(){
+		sajidfuture = childref.sendwifename();
+		JS.InvokeVoidAsync("alert", $"{sajidfuture} sajid future");
+
+	}
+	public void PassNotification(){
+		childref.ChildpopUp();
+	}
+	private void ShowParentPopup(string message)
+	{
+		JS.InvokeVoidAsync("alert", $"{message} I am Parent Component (called by Child)!");
+	}
+
+	[Inject] private IJSRuntime JS { get; set; } = default;
+}

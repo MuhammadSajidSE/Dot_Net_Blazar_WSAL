@@ -1,0 +1,59 @@
+﻿<div class="container">
+	<div class="row">
+		<div class="col-md-5">
+			<div class="form-group">
+				<label class="form-label">
+					value A
+				</label>
+				<input class="form-control" @bind-value=valueA/>
+			</div>
+			<div class="form-group">
+				<label class="form-label">
+					value B
+				</label>
+				<input class="form-control" @bind-value=valueB />
+			</div>
+			<div class="d-flex gap-2 ">
+				<button class="btn btn-primary mt-3" @onclick=add>Add</button>
+				<button class="btn btn-primary mt-3" @onclick=subtract>Subtract</button>
+				<button class="btn btn-primary mt-3" @onclick=multply>Multiple</button>
+				<button class="btn btn-primary mt-3" @onclick=divide>Divide</button>
+			</div>
+			<div class="form-group">
+				<label class="form-label">
+					Result
+				</label>
+				<input class="form-control" @bind-value=result  readonly/>
+			</div>
+			@if (!string.IsNullOrEmpty(errorMessage))
+			{
+				<div class="alert alert-danger mt-2">@errorMessage</div>
+			}
+		</div>
+	</div>
+</div>
+
+@code {
+	public int valueA { get; set; }
+	public int valueB { get; set; }
+	public int result { get; set; }
+	public string errorMessage { get; set; }
+	void add(){
+		result = valueA + valueB;
+	}
+	void subtract(){
+		result = valueA - valueB;
+	}
+	void divide(){
+		if(valueB==0){
+			errorMessage = "It does not zero";
+		}
+		else{
+			errorMessage = "";
+			result = valueA / valueB;
+		}
+	}
+	void multply(){
+		result = valueA * valueB;
+	}
+}

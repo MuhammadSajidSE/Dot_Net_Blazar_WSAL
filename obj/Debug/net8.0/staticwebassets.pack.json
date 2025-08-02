@@ -1,0 +1,61 @@
+{
+  "Files": [
+    {
+      "Id": "E:\\Dot Net Blazor\\BalzorWSAL\\BalzorWSAL\\bin\\Debug\\net8.0\\wwwroot\\_framework\\blazor.webassembly.js",
+      "PackagePath": "staticwebassets\\_framework\\blazor.webassembly.js"
+    },
+    {
+      "Id": "E:\\Dot Net Blazor\\BalzorWSAL\\BalzorWSAL\\obj\\Debug\\net8.0\\scopedcss\\bundle\\BalzorWSAL.styles.css",
+      "PackagePath": "staticwebassets\\BalzorWSAL.styles.css"
+    },
+    {
+      "Id": "E:\\Dot Net Blazor\\BalzorWSAL\\BalzorWSAL\\wwwroot\\css\\app.css",
+      "PackagePath": "staticwebassets\\css\\app.css"
+    },
+    {
+      "Id": "E:\\Dot Net Blazor\\BalzorWSAL\\BalzorWSAL\\wwwroot\\css\\bootstrap\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap\\bootstrap.min.css"
+    },
+    {
+      "Id": "E:\\Dot Net Blazor\\BalzorWSAL\\BalzorWSAL\\wwwroot\\css\\bootstrap\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "E:\\Dot Net Blazor\\BalzorWSAL\\BalzorWSAL\\wwwroot\\favicon.png",
+      "PackagePath": "staticwebassets\\favicon.png"
+    },
+    {
+      "Id": "E:\\Dot Net Blazor\\BalzorWSAL\\BalzorWSAL\\wwwroot\\icon-192.png",
+      "PackagePath": "staticwebassets\\icon-192.png"
+    },
+    {
+      "Id": "E:\\Dot Net Blazor\\BalzorWSAL\\BalzorWSAL\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "E:\\Dot Net Blazor\\BalzorWSAL\\BalzorWSAL\\wwwroot\\sample-data\\weather.json",
+      "PackagePath": "staticwebassets\\sample-data\\weather.json"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.BalzorWSAL.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.BalzorWSAL.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.BalzorWSAL.props",
+      "PackagePath": "build\\BalzorWSAL.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.BalzorWSAL.props",
+      "PackagePath": "buildMultiTargeting\\BalzorWSAL.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.BalzorWSAL.props",
+      "PackagePath": "buildTransitive\\BalzorWSAL.props"
+    }
+  ],
+  "ElementsToRemove": []
+}
